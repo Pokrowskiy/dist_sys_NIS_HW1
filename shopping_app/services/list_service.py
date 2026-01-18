@@ -1,5 +1,9 @@
+from typing import Optional
+
+from db import ShoppingList
 from models.domain import ShoppingList as DomainShoppingList
 from repositories.list_repo import ListRepository
+
 
 class ListService:
     def __init__(self, repo: ListRepository):

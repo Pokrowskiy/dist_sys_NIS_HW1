@@ -1,5 +1,8 @@
+from typing import Optional
+
+from db import ShoppingList as DBShoppingList
 from sqlalchemy.orm import Session
-from models.db_models import ShoppingList as DBShoppingList
+
 
 class ListRepository:
     def __init__(self, db: Session):
@@ -13,4 +16,6 @@ class ListRepository:
         return db_list
 
     def get(self, list_id: int) -> Optional[DBShoppingList]:
-        return self.db.query(DBShoppingList).filter(DBShoppingList.id == list_id).first()
+        return (
+            self.db.query(DBShoppingList).filter(DBShoppingList.id == list_id).first()
+        )
